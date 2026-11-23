@@ -1010,18 +1010,6 @@ html.rv-on .tl.rv.in::before { transform: scaleY(1); }
         </dl>
       </section>
 
-      <section class="thanks" aria-labelledby="h-rx" hidden>
-        <div>
-          <h2 id="h-rx">봐주셔서 <em>고마워요</em></h2>
-          <p class="rx-note"><span id="rx-total"></span> <span id="rx-note"></span></p>
-        </div>
-        <div class="rx" id="rx">
-          <button class="rx-btn" type="button" data-k="clap" aria-pressed="false" disabled><span class="rx-e" aria-hidden="true">👏</span><span class="rx-l">멋져요</span><b class="rx-c"></b></button>
-          <button class="rx-btn" type="button" data-k="work" aria-pressed="false" disabled><span class="rx-e" aria-hidden="true">💼</span><span class="rx-l">함께해요</span><b class="rx-c"></b></button>
-          <button class="rx-btn" type="button" data-k="idea" aria-pressed="false" disabled><span class="rx-e" aria-hidden="true">💡</span><span class="rx-l">참고됐어요</span><b class="rx-c"></b></button>
-          <button class="rx-btn" type="button" data-k="cheer" aria-pressed="false" disabled><span class="rx-e" aria-hidden="true">🙌</span><span class="rx-l">응원해요</span><b class="rx-c"></b></button>
-        </div>
-      </section>
     </div>
   </div>
 </section>
@@ -1389,70 +1377,6 @@ else go('home');
     setTimeout(() => { el.classList.remove('rv'); el.style.removeProperty('--d'); }, 1000 + d * 1000);
   }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
   els.forEach(el => io.observe(el));
-})();
-
-// Reactions (shared db): reactions/<viewer id> = { picks: [...] }
-(() => {
-  const KEYS = ['clap', 'work', 'idea', 'cheer'];
-  const btns = [...document.querySelectorAll('.rx-btn')];
-  const note = document.getElementById('rx-note'), total = document.getElementById('rx-total');
-  let db = null, uid = null, mine = [], busy = false, canWrite = false;
-  const say = t => { note.textContent = t; };
-
-  function paint(counts, people) {
-    btns.forEach(b => {
-      const k = b.dataset.k;
-      b.querySelector('.rx-c').textContent = counts && counts[k] ? String(counts[k]) : '';
-      b.setAttribute('aria-pressed', String(mine.includes(k)));
-      b.disabled = !canWrite;
-    });
-    total.textContent = people ? `${people}명이 반응했어요` : '';
-  }
-
-  async function start() {
-    if (!window.claude || typeof window.claude.use !== 'function') { say('claude.ai에서 열면 반응을 남길 수 있어요.'); return; }
-    const [d, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-    db = d;
-    if (!db) { say('로그인하면 반응을 보고 남길 수 있어요.'); return; }
-    if (user) uid = (await user.me()).id;
-    const can = user ? await user.can('data.write') : null;
-    canWrite = !!uid && can !== false;
-    say(canWrite ? '여러 개 눌러도 되고, 다시 누르면 취소돼요.' : '반응은 이 페이지에 참여 권한이 있는 사람만 남길 수 있어요.');
-    paint(null, 0);
-    let loaded = false;
-    const timer = setTimeout(() => { if (!loaded) say('반응을 아직 불러오지 못했어요. 잠시 후 새로고침해 주세요.'); }, 10000);
-    db.collection('reactions').onSnapshot(snap => {
-      if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); }
-      const counts = {}; let people = 0;
-      snap.docs.forEach(doc => {
-        if (!doc.exists) return;
-        const picks = Array.isArray((doc.data() || {}).picks) ? doc.data().picks : [];
-        const valid = picks.filter(k => KEYS.includes(k));
-        if (valid.length) people++;
-        valid.forEach(k => { counts[k] = (counts[k] || 0) + 1; });
-        if (doc.id === uid && !busy) mine = valid;
-      });
-      paint(counts, people);
-    }, () => { clearTimeout(timer); say('반응을 불러오지 못했어요.'); });
-  }
-
-  btns.forEach(b => b.addEventListener('click', async () => {
-    if (!db || !uid || !canWrite || busy) return;
-    const k = b.dataset.k;
-    const next = mine.includes(k) ? mine.filter(x => x !== k) : [...mine, k];
-    const prev = mine; mine = next; busy = true;
-    b.setAttribute('aria-pressed', String(next.includes(k)));
-    if (next.includes(k)) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
-    try {
-      await db.doc('reactions/' + uid).set({ picks: next, at: Date.now() });
-    } catch (err) {
-      mine = prev; b.setAttribute('aria-pressed', String(prev.includes(k)));
-      if (err && err.code === 'invalid_argument') { canWrite = false; btns.forEach(x => x.disabled = true); say('이 계정으로는 반응을 남길 수 없어요.'); }
-      else say('반응을 남기지 못했어요. 잠시 후 다시 눌러 주세요.');
-    } finally { busy = false; }
-  }));
-
-  start().catch(() => say('반응을 불러오지 못했어요.'));
 })();
 
 // ===== Works thumbnails: hover interactions =====
