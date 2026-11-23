@@ -485,7 +485,7 @@ header.top { height: 60px; flex: none; display: grid; grid-template-columns: 1fr
 .covers .cv-wrap:hover .cap2 b { color: var(--text); }
 
 /* ===== Works: 작업을 상징하는 인터랙션 썸네일 ===== */
-.works { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; perspective: 900px; }
+.works { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; perspective: 900px; }
 .wk { display: block; text-align: left; min-width: 0; }
 .wk-art { position: relative; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 14px; overflow: hidden; background: linear-gradient(160deg, #1d1d20, #121214); border: 1px solid var(--line); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .5s var(--ease), border-color .3s, box-shadow .5s var(--ease); will-change: transform; }
 .wk-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.14), transparent 60%); opacity: 0; transition: opacity .35s; }
@@ -864,6 +864,8 @@ html.rv-on .tl.rv.in::before { transform: scaleY(1); }
   .ptext li, .v-plan > *, .v-design .aa, .v-design .sw i, .v-design .grid8 i, .v-qa .qa-row { opacity: 1 !important; transform: none !important; }
   .mh h1 b { background-size: 100% 3px; }
 }
+.legal { margin-top: 36px; font-size: 12.5px; line-height: 1.6; color: var(--dim); max-width: 560px; }
+.pf-legal { margin: 48px auto 32px; padding: 0 clamp(20px, 4vw, 52px); max-width: 1080px; text-align: left; }
 </style>
 </head>
 <body>
@@ -896,7 +898,7 @@ html.rv-on .tl.rv.in::before { transform: scaleY(1); }
       </div>
 
       <div class="blk">
-      <div class="blk-head"><h2>Selected Work <small>대표 작업 5</small></h2><button class="more-link" type="button" data-go="portfolio">전체 보기 →</button></div>
+      <div class="blk-head"><h2>Selected Work <small>대표 작업 4</small></h2><button class="more-link" type="button" data-go="portfolio">전체 보기 →</button></div>
       <div class="works">
         <button class="wk" type="button" data-work="global">
           <div class="wk-art art-global" aria-hidden="true">
@@ -905,18 +907,6 @@ html.rv-on .tl.rv.in::before { transform: scaleY(1); }
             <div class="g-langs"><i class="on">EN</i><i>日本語</i><i>中文</i><i>繁體</i><i>ไทย</i></div>
           </div>
           <div class="wk-cap"><b>피부과 글로벌 웹사이트</b><span>웹 기획 · 디자인 · 퍼블리싱</span></div>
-        </button>
-        <button class="wk" type="button" data-work="dental">
-          <div class="wk-art art-net" aria-hidden="true">
-            <span class="wk-tag">Web · 서비스 소개</span>
-            <svg viewBox="0 0 200 150" class="net">
-              <g class="net-lines"><line x1="100" y1="82" x2="40" y2="50"/><line x1="100" y1="82" x2="160" y2="50"/><line x1="100" y1="82" x2="45" y2="122"/><line x1="100" y1="82" x2="155" y2="122"/></g>
-              <circle class="pulse" cx="100" cy="82" r="13"/><circle class="pulse p2" cx="100" cy="82" r="13"/>
-              <circle class="hub" cx="100" cy="82" r="13"/>
-              <g class="nodes"><circle cx="40" cy="50" r="6"/><circle cx="160" cy="50" r="6"/><circle cx="45" cy="122" r="6"/><circle cx="155" cy="122" r="6"/></g>
-            </svg>
-          </div>
-          <div class="wk-cap"><b>마케팅 회사 홈페이지</b><span>웹 기획 · 디자인 · 퍼블리싱</span></div>
         </button>
         <button class="wk" type="button" data-work="wish">
           <div class="wk-art art-wish" aria-hidden="true">
@@ -1020,13 +1010,12 @@ html.rv-on .tl.rv.in::before { transform: scaleY(1); }
     <nav class="side" role="tablist" aria-label="작업 목록" aria-orientation="vertical" id="list">
       <div class="group">Web</div>
       <button class="item" role="tab" data-id="global"><span class="no">01</span><span><b>피부과 글로벌 웹사이트</b><small>다국어 지점 소개</small></span></button>
-      <button class="item" role="tab" data-id="dental"><span class="no">02</span><span><b>마케팅 회사 홈페이지</b><small>서비스 소개 페이지</small></span></button>
-      <button class="item" role="tab" data-id="wish"><span class="no">03</span><span><b>굿즈 위시리스트 웹앱</b><small>개인 프로젝트</small></span></button>
+      <button class="item" role="tab" data-id="wish"><span class="no">02</span><span><b>굿즈 위시리스트 웹앱</b><small>개인 프로젝트</small></span></button>
       <div class="group">Graphic</div>
-      <button class="item" role="tab" data-id="ortho"><span class="no">04</span><span><b>정형외과 블로그 템플릿</b><small>병의원 콘텐츠</small></span></button>
-      <button class="item" role="tab" data-id="banner"><span class="no">05</span><span><b>병의원 이벤트 배너</b><small>이벤트 팝업</small></span></button>
+      <button class="item" role="tab" data-id="ortho"><span class="no">03</span><span><b>정형외과 블로그 템플릿</b><small>병의원 콘텐츠</small></span></button>
+      <button class="item" role="tab" data-id="banner"><span class="no">04</span><span><b>병의원 이벤트 배너</b><small>이벤트 팝업</small></span></button>
     </nav>
-    <div class="scroll" id="pf-scroll"><div class="view" id="view" role="tabpanel" aria-live="polite"></div></div>
+    <div class="scroll" id="pf-scroll"><div class="view" id="view" role="tabpanel" aria-live="polite"></div><p class="legal pf-legal">실무 작업물의 저작권은 각 회사와 고객사에 있으며, 이 사이트에는 포트폴리오 열람 목적으로만 게시했어요. 무단 복제·재사용을 금지합니다.</p></div>
   </div>
 </section>
 
@@ -1043,6 +1032,7 @@ html.rv-on .tl.rv.in::before { transform: scaleY(1); }
         <a class="btn s" href="https://github.com/daunniy">GitHub</a>
         <a class="btn s" href="https://aback-objective-714.notion.site/4209012bab148148baa6c33190812a95">Notion</a>
       </div>
+      <p class="legal">실무 작업물의 저작권은 각 회사와 고객사에 있으며, 이 사이트에는 포트폴리오 열람 목적으로만 게시했어요. 무단 복제·재사용을 금지합니다.</p>
     </div>
   </div>
 </section>
@@ -1067,29 +1057,6 @@ const D = {
          ['img/mo-g4.jpg', '모바일 의료진', '두 장의 원장 사진을 위에 나란히 두고, 이름과 경력 리스트를 아래로 이어 붙였어요. 좌우 화살표는 사진 위에 올려 작은 화면에서도 다음 의료진으로 넘기기 쉽게 했어요.'],
          ['img/mo-g5.jpg', '모바일 대표 시술', '필터 탭은 옆으로 밀어서 넘기는 방식으로 바꾸고, 시술 카드는 2열로 배치해 한 화면에 더 많은 시술이 보이게 했어요.'],
          ['img/mo-g6.jpg', '모바일 이벤트', '이벤트 카드는 옆으로 넘겨 보는 슬라이드를 그대로 유지하고, "전체 이벤트 보기" 버튼을 제목 바로 아래로 옮겨 찾기 쉽게 했어요. 아래에는 사이트 공통 푸터가 이어져요.']] },
-  dental: { ac: '#f5f5f7',
-    kind: '웹 기획 · UI 디자인 · 퍼블리싱', title: '마케팅 회사 서비스 소개 페이지',
-    desc: '지점이 여러 개인 치과를 위한 마케팅 서비스를 소개하는 페이지예요. 고객이 겪는 문제 → 해결 방식 → 서비스 → 진행 과정 → 문의 순서로 읽히도록 기획했고, 디자인과 HTML · CSS · JS 퍼블리싱까지 직접 했어요. (동안기획 홈페이지, 오픈 준비 중)',
-    meta: [['역할', '기획 · 디자인 · 퍼블리싱'], ['형태', '실무 · 1인 작업'], ['상태', '홈페이지 오픈 준비 중']],
-    links: [],
-    pc: [['img/pc-d1.jpg', '첫 화면', '"지점이 늘어나는 치과"라는 헤드라인으로 누구를 위한 서비스인지 먼저 밝혔어요. 진한 차콜 배경에 흰 글씨만 써서 문장이 가장 먼저 읽히게 하고, 포인트 컬러인 초록은 "문의하기" 버튼 하나에만 써서 시선이 버튼으로 모이게 했어요. 옆에는 "운영 방식 보기" 버튼을 두어, 바로 문의하기 부담스러운 사람은 아래 내용을 먼저 볼 수 있게 했어요.'],
-         ['img/pc-d2.jpg', '문제 제기', '지점이 늘수록 생기는 고민 4가지(브랜드 톤, 경쟁 키워드, 반복 작업, 광고 기준 관리)를 2×2 카드로 나눴어요. 카드마다 느낌표 아이콘과 왼쪽 빨간 선을 넣어 "문제"라는 걸 한눈에 알 수 있게 했어요. 마지막 줄의 "그래서 필요한 것은 하나의 기준과 하나의 운영 창구"라는 문장이 다음 섹션으로 넘어가는 다리 역할을 해요.'],
-         ['img/pc-d3.jpg', '해결 방식', '본사가 기준을 정하고 → 동안기획이 운영하고 → 각 지점이 실행하고 → 리포트로 다시 본사에 공유되는 순환 구조를 화살표로 이은 4칸 흐름도로 만들었어요. 동안기획이 맡는 단계만 어두운 카드로 바꿔서 "여기가 우리가 하는 일"이라는 게 강조되도록 했어요. 카드 안에는 브랜드 가이드, 지점 칩 같은 작은 그래픽을 넣어 글을 다 읽지 않아도 내용이 짐작되게 했어요.'],
-         ['img/pc-d4.jpg', '서비스', '브랜드 가이드, 지점별 검색광고, 지역 SEO, 블로그 · SNS, 영상, 관리 프로그램 · 홈페이지까지 6가지 서비스를 같은 크기의 카드로 정리했어요. 카드마다 분류 라벨(BRAND, SEARCH, CONTENT, WEB) · 아이콘 · 한 줄 설명 · 세부 항목 두 줄을 같은 위치에 두어서 서로 비교하면서 읽기 편하게 했어요.'],
-         ['img/pc-d5.jpg', '중앙 관리 프로그램', '눈에 보이지 않는 "관리 서비스"를 설명하기 위해, 지점별 현황과 그래프가 보이는 대시보드 화면을 직접 디자인해 넣었어요. 왼쪽에는 관리 프로그램 · 홈페이지 일괄 수정 기능을 번호 카드로 설명하고, 오른쪽 화면 위에 "지점별 반영" 카드를 겹쳐 실제로 쓰는 장면처럼 보이게 했어요.'],
-         ['img/pc-d6.jpg', '진행 과정', '문의 접수부터 통합 점검 · 리포트까지 6단계를 세로 타임라인으로 만들었어요. 왼쪽 제목은 화면에 고정해 두고, 스크롤을 내리면 오른쪽 단계가 하나씩 나타나면서 초록 선이 채워지도록 인터랙션을 넣었어요. 처음 의뢰하는 사람도 "문의하면 어떤 순서로 진행되는지"를 미리 알 수 있게 하려는 섹션이에요.'],
-         ['img/pc-d7.jpg', '문의 대상', '"이런 치과 네트워크의 문의를 기다립니다"라는 제목 아래 여러 지점 운영, 신규 오픈 준비, 흩어진 마케팅 통합, 홈페이지 리뉴얼 4가지 상황을 그림 카드로 보여줬어요. 읽는 사람이 자기 상황을 골라 보듯 확인하고, 그대로 문의로 이어지도록 배치했어요.'],
-         ['img/pc-d8.jpg', '자주 묻는 질문', '문의 전에 자주 나올 질문 6개를 아코디언으로 정리했어요. 질문을 누르면 답변이 펼쳐지고, 첫 질문은 열어 둔 상태로 시작해 누를 수 있는 구조라는 걸 자연스럽게 알려줘요. 답변 영역은 연한 초록 배경으로 질문과 구분했어요.'],
-         ['img/pc-d9.jpg', '문의하기', '마지막은 첫 화면과 같은 차콜 배경으로 마무리해 페이지 처음과 끝이 이어지게 했어요. 왼쪽에는 안내 문구를, 오른쪽에는 문의 폼을 두었어요. 필수 항목에는 별표를 붙이고, 관심 서비스는 칩을 눌러 여러 개 고를 수 있게 했어요. 개인정보 동의 안내까지 폼 안에 넣어 한 번에 제출할 수 있게 했어요.']],
-    mo: [['img/mo-d1.jpg', '모바일 첫 화면', '헤드라인, 설명, 두 버튼이 첫 화면 안에 모두 들어오도록 글자 크기와 여백을 다시 잡았어요. 버튼은 가로 폭을 꽉 채워 엄지로 누르기 쉽게 하고, 상단 메뉴는 햄버거 버튼으로 접었어요.'],
-         ['img/mo-d2.jpg', '모바일 문제 제기', 'PC에서 2×2로 놓였던 문제 카드를 한 줄에 하나씩 쌓아 스크롤하면서 하나씩 읽히게 했어요. 아이콘 · 빨간 선 · 문장 위치는 PC와 똑같이 유지했어요.'],
-         ['img/mo-d3.jpg', '모바일 해결 방식', '가로로 순환하던 흐름도를 세로 방향으로 바꾸고, 단계 사이에 아래 화살표를 넣어 작은 화면에서도 순서가 끊기지 않게 했어요.'],
-         ['img/mo-d4.jpg', '모바일 서비스', '서비스 카드를 2열로 줄여 한 화면에 여러 서비스가 보이게 하고, 세부 항목 글자 크기는 읽기 편한 크기로 유지했어요.'],
-         ['img/mo-d5.jpg', '모바일 관리 프로그램', '기능 설명 카드를 먼저 보여주고, 대시보드 화면은 그 아래 전체 폭으로 크게 보여줘서 작은 화면에서도 내용이 뭉개지지 않게 했어요.'],
-         ['img/mo-d6.jpg', '모바일 진행 과정', '고정 제목 대신 제목 → 문의 버튼 → 6단계 순서로 쌓아, 스크롤만으로 전체 과정을 따라갈 수 있게 했어요.'],
-         ['img/mo-d7.jpg', '모바일 문의 대상', '그림 카드를 한 줄에 하나씩 크게 보여줘서 각 상황의 그림이 잘 보이게 했어요.'],
-         ['img/mo-d8.jpg', '모바일 자주 묻는 질문', '질문 칸을 화면 폭에 맞춰 넓히고, 누르는 영역을 키워 손가락으로 열고 닫기 쉽게 했어요.'],
-         ['img/mo-d9.jpg', '모바일 문의하기', '입력칸을 한 줄에 하나씩 배치하고, 관심 서비스 칩은 줄바꿈되며 쌓이게 해서 작은 화면에서도 고르기 편하게 했어요.']] },
   wish: { ac: '#f5f5f7',
     kind: '서비스 기획 · UI 디자인 · 개발', title: '굿즈 위시리스트 웹앱',
     desc: '갖고 싶은 굿즈가 머릿속에만 있다 보니 충동구매가 잦아서 직접 만든 웹 서비스예요. 공식몰과 판매처의 굿즈 목록을 실시간으로 계속 가져와 자동으로 반영하고, 가격은 메루카리 시세를 기준으로 보여줘요. 위시에 담기 → 사면 토벌, 참으면 방어로 기록하고, 모은 기록이 레벨과 배지로 쌓이는 구조로 기획했어요. 기획부터 디자인, 개발, 배포까지 혼자 했어요.',
