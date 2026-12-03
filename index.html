@@ -1010,10 +1010,11 @@ html.rv-on .tl.rv.in::before { transform: scaleY(1); }
     <nav class="side" role="tablist" aria-label="작업 목록" aria-orientation="vertical" id="list">
       <div class="group">Web</div>
       <button class="item" role="tab" data-id="global"><span class="no">01</span><span><b>피부과 글로벌 웹사이트</b><small>다국어 지점 소개</small></span></button>
-      <button class="item" role="tab" data-id="wish"><span class="no">02</span><span><b>굿즈 위시리스트 웹앱</b><small>개인 프로젝트</small></span></button>
+      <button class="item" role="tab" data-id="daplan"><span class="no">02</span><span><b>마케팅 회사 기업 홈페이지</b><small>DAPLAN · 4인 협업</small></span></button>
+      <button class="item" role="tab" data-id="wish"><span class="no">03</span><span><b>굿즈 위시리스트 웹앱</b><small>개인 프로젝트</small></span></button>
       <div class="group">Graphic</div>
-      <button class="item" role="tab" data-id="ortho"><span class="no">03</span><span><b>정형외과 블로그 템플릿</b><small>병의원 콘텐츠</small></span></button>
-      <button class="item" role="tab" data-id="banner"><span class="no">04</span><span><b>병의원 이벤트 배너</b><small>이벤트 팝업</small></span></button>
+      <button class="item" role="tab" data-id="ortho"><span class="no">04</span><span><b>정형외과 블로그 템플릿</b><small>병의원 콘텐츠</small></span></button>
+      <button class="item" role="tab" data-id="banner"><span class="no">05</span><span><b>병의원 이벤트 배너</b><small>이벤트 팝업</small></span></button>
     </nav>
     <div class="scroll" id="pf-scroll"><div class="view" id="view" role="tabpanel" aria-live="polite"></div><p class="legal pf-legal">실무 작업물의 저작권은 각 회사와 고객사에 있으며, 이 사이트에는 포트폴리오 열람 목적으로만 게시했어요. 무단 복제·재사용을 금지합니다.</p></div>
   </div>
@@ -1057,6 +1058,21 @@ const D = {
          ['img/mo-g4.jpg', '모바일 의료진', '두 장의 원장 사진을 위에 나란히 두고, 이름과 경력 리스트를 아래로 이어 붙였어요. 좌우 화살표는 사진 위에 올려 작은 화면에서도 다음 의료진으로 넘기기 쉽게 했어요.'],
          ['img/mo-g5.jpg', '모바일 대표 시술', '필터 탭은 옆으로 밀어서 넘기는 방식으로 바꾸고, 시술 카드는 2열로 배치해 한 화면에 더 많은 시술이 보이게 했어요.'],
          ['img/mo-g6.jpg', '모바일 이벤트', '이벤트 카드는 옆으로 넘겨 보는 슬라이드를 그대로 유지하고, "전체 이벤트 보기" 버튼을 제목 바로 아래로 옮겨 찾기 쉽게 했어요. 아래에는 사이트 공통 푸터가 이어져요.']] },
+  daplan: { ac: '#f5f5f7',
+    kind: '웹 기획 · UI 디자인 · 퍼블리싱', title: 'DAPLAN 기업 홈페이지',
+    desc: '병의원 마케팅 회사 동안기획(DAPLAN)의 기업 홈페이지예요. 레퍼런스 분석으로 정보 구조와 메뉴(회사소개 → 서비스 → 작업사례 → 인사이트 → 문의하기)를 잡고, Figma로 PC · 모바일 화면을 디자인했어요. 아이콘 크기 규격 같은 디자인 기준도 정리했어요. 4명이 함께 만든 사이트이고, 공개된 페이지 5개는 AI 도구를 보조로 써서 HTML · CSS로 직접 구현했어요.',
+    meta: [['역할', 'IA · UI 디자인 · 퍼블리싱'], ['형태', '실무 · 4인 협업'], ['사용', 'Figma · HTML · CSS']],
+    links: [['실제 사이트 보기', 'https://daplan.com/']],
+    pc: [['img/pc-d1.jpg', '치과 마케팅', '지점이 늘어나는 치과를 위한 서비스 소개 페이지예요. 어두운 첫 화면에 핵심 문장과 문의 버튼을 두고, 바로 아래 밝은 섹션에서 "치과 지점이 늘수록 커지는 고민"을 카드로 풀어 문제 → 해결 순서로 읽히게 했어요.'],
+         ['img/pc-d2.jpg', '인사말', '회사의 방향을 전하는 페이지예요. 큰 문장과 사무실 사진으로 규모와 분위기를 먼저 보여주고, 대표 인사말은 읽기 편한 폭으로 좁혀 배치했어요.'],
+         ['img/pc-d3.jpg', '팀 소개', '분야별 전담팀을 카드 슬라이드로 정리했어요. 팀마다 하는 일과 세부 담당을 태그로 붙여, 어떤 팀이 무엇을 맡는지 한눈에 비교할 수 있게 했어요.'],
+         ['img/pc-d4.jpg', '병의원 마케팅', '의료광고 심의 기준을 강조한 서비스 페이지예요. "병의원 마케팅을 따로 두는 이유"를 번호 카드로 나눠, 심의 대응 과정을 단계별로 설명했어요.'],
+         ['img/pc-d5.jpg', '문의하기', '카카오톡 · 네이버 톡톡 상담과 온라인 문의 폼, 오시는 길 지도를 한 페이지에 모아 문의까지 바로 이어지게 했어요.']],
+    mo: [['img/mo-d1.jpg', '모바일 치과 마케팅', '문의 버튼과 운영 방식 버튼을 화면 폭에 꽉 차게 키워 엄지로 누르기 쉽게 했어요.'],
+         ['img/mo-d2.jpg', '모바일 인사말', '긴 제목은 줄을 나눠 세 줄로 정리하고, 사진과 인사말을 위아래로 쌓았어요.'],
+         ['img/mo-d3.jpg', '모바일 팀 소개', '팀 카드는 한 장씩 넘겨 보는 방식으로 바꾸고, 태그는 여러 줄로 감싸지게 했어요.'],
+         ['img/mo-d4.jpg', '모바일 병의원 마케팅', '번호 카드를 1열로 쌓아 단계 순서가 그대로 읽히게 했어요.'],
+         ['img/mo-d5.jpg', '모바일 문의하기', '상담 채널 안내와 문의 폼, 지도 열기 버튼을 위에서 아래 순서로 배치했어요.']] },
   wish: { ac: '#f5f5f7',
     kind: '서비스 기획 · UI 디자인 · 개발', title: '굿즈 위시리스트 웹앱',
     desc: '갖고 싶은 굿즈가 머릿속에만 있다 보니 충동구매가 잦아서 직접 만든 웹 서비스예요. 공식몰과 판매처의 굿즈 목록을 실시간으로 계속 가져와 자동으로 반영하고, 가격은 메루카리 시세를 기준으로 보여줘요. 위시에 담기 → 사면 토벌, 참으면 방어로 기록하고, 모은 기록이 레벨과 배지로 쌓이는 구조로 기획했어요. 기획부터 디자인, 개발, 배포까지 혼자 했어요.',
